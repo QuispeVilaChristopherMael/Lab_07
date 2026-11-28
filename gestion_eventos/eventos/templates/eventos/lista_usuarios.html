@@ -1,0 +1,33 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}Listado de Usuarios{% endblock %}
+
+{% block content %}
+<h2>Listado de Usuarios</h2>
+<a href="{% url 'eventos:crear_usuario' %}" class="btn btn-success mb-3">+ Crear nuevo usuario</a>
+
+{% if usuarios %}
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Eventos organizados</th>
+                <th>Participaciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for usuario in usuarios %}
+                <tr>
+                    <td>{{ usuario.nombre }}</td>
+                    <td>{{ usuario.email }}</td>
+                    <td>{{ usuario.eventos_organizados.count }}</td>
+                    <td>{{ usuario.registros.count }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="alert alert-info">No hay usuarios registrados.</div>
+{% endif %}
+{% endblock %}

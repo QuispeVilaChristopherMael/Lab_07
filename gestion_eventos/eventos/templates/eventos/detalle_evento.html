@@ -1,0 +1,41 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}{{ evento.titulo }}{% endblock %}
+
+{% block content %}
+<h2>{{ evento.titulo }}</h2>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <p><strong>Descripción:</strong> {{ evento.descripcion }}</p>
+        <p><strong>Fecha:</strong> {{ evento.fecha|date:"d/m/Y H:i" }}</p>
+        <p><strong>Organizador:</strong> {{ evento.organizador.nombre }} ({{ evento.organizador.email }})</p>
+        <p><strong>Total de registros:</strong> {{ total_registros }}</p>
+    </div>
+</div>
+
+<h3>Registros en este evento</h3>
+<a href="{% url 'eventos:registrar_en_evento' evento.pk %}" class="btn btn-primary mb-3">+ Registrar usuario</a>
+
+{% if registros %}
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr><th>Usuario</th><th>Email</th><th>Fecha de registro</th></tr>
+        </thead>
+        <tbody>
+            {% for registro in registros %}
+                <tr>
+                    <td>{{ registro.usuario.nombre }}</td>
+                    <td>{{ registro.usuario.email }}</td>
+                    <td>{{ registro.fecha_registro|date:"d/m/Y H:i" }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="alert alert-info">Aún no hay usuarios registrados en este evento.</div>
+{% endif %}
+
+<a href="{% url 'eventos:usuarios_por_evento' evento.pk %}" class="btn btn-outline-primary">Consulta: usuarios registrados</a>
+<a href="{% url 'eventos:lista_eventos' %}" class="btn btn-secondary">Volver</a>
+{% endblock %}

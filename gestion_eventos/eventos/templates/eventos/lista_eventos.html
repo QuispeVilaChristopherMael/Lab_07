@@ -1,0 +1,39 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}Listado de Eventos{% endblock %}
+
+{% block content %}
+<h2>Listado de Eventos</h2>
+<a href="{% url 'eventos:crear_evento' %}" class="btn btn-success mb-3">+ Crear nuevo evento</a>
+
+{% if eventos %}
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Título</th>
+                <th>Fecha</th>
+                <th>Organizador</th>
+                <th>Registros</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for evento in eventos %}
+                <tr>
+                    <td>{{ evento.titulo }}</td>
+                    <td>{{ evento.fecha|date:"d/m/Y H:i" }}</td>
+                    <td>{{ evento.organizador.nombre }}</td>
+                    <td>{{ evento.registros.count }}</td>
+                    <td>
+                        <a href="{% url 'eventos:detalle_evento' evento.pk %}" class="btn btn-sm btn-info">Ver</a>
+                        <a href="{% url 'eventos:editar_evento' evento.pk %}" class="btn btn-sm btn-warning">Editar</a>
+                        <a href="{% url 'eventos:eliminar_evento' evento.pk %}" class="btn btn-sm btn-danger">Eliminar</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="alert alert-info">No hay eventos registrados.</div>
+{% endif %}
+{% endblock %}

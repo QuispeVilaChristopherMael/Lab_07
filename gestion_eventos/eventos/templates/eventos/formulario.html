@@ -1,0 +1,14 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<h2>{{ titulo }}</h2>
+
+<form method="post" class="card p-4">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="{% if 'usuario' in titulo.lower|lower %}{% url 'eventos:lista_usuarios' %}{% else %}{% url 'eventos:lista_eventos' %}{% endif %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}Eventos de este mes{% endblock %}
+
+{% block content %}
+<h2>Consulta: Eventos de este mes ({{ mes }})</h2>
+
+<p><strong>Total de eventos este mes:</strong> {{ total }}</p>
+
+{% if eventos_mes %}
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr><th>Título</th><th>Fecha</th><th>Organizador</th></tr>
+        </thead>
+        <tbody>
+            {% for evento in eventos_mes %}
+                <tr>
+                    <td>{{ evento.titulo }}</td>
+                    <td>{{ evento.fecha|date:"d/m/Y H:i" }}</td>
+                    <td>{{ evento.organizador.nombre }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="alert alert-info">No hay eventos programados este mes.</div>
+{% endif %}
+
+<a href="{% url 'eventos:lista_eventos' %}" class="btn btn-secondary">Volver</a>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}Usuarios registrados en el evento{% endblock %}
+
+{% block content %}
+<h2>Consulta: Usuarios registrados en "{{ evento.titulo }}"</h2>
+
+<p><strong>Total de usuarios registrados:</strong> {{ total }}</p>
+
+{% if usuarios %}
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr><th>Usuario</th><th>Email</th></tr>
+        </thead>
+        <tbody>
+            {% for usuario in usuarios %}
+                <tr>
+                    <td>{{ usuario.nombre }}</td>
+                    <td>{{ usuario.email }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="alert alert-info">No hay usuarios registrados en este evento.</div>
+{% endif %}
+
+<a href="{% url 'eventos:detalle_evento' evento.pk %}" class="btn btn-secondary">Volver al evento</a>
+{% endblock %}

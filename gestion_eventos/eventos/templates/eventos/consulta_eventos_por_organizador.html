@@ -1,0 +1,30 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}Eventos organizados por {{ organizador.nombre }}{% endblock %}
+
+{% block content %}
+<h2>Consulta: Eventos organizados por {{ organizador.nombre }}</h2>
+
+<p><strong>Total de eventos organizados:</strong> {{ total }}</p>
+
+{% if eventos %}
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr><th>Título</th><th>Fecha</th><th>Registros</th></tr>
+        </thead>
+        <tbody>
+            {% for evento in eventos %}
+                <tr>
+                    <td>{{ evento.titulo }}</td>
+                    <td>{{ evento.fecha|date:"d/m/Y H:i" }}</td>
+                    <td>{{ evento.registros.count }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="alert alert-info">Este usuario no ha organizado ningún evento.</div>
+{% endif %}
+
+<a href="{% url 'eventos:lista_usuarios' %}" class="btn btn-secondary">Volver</a>
+{% endblock %}

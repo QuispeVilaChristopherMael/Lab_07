@@ -1,0 +1,30 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}Usuarios más activos{% endblock %}
+
+{% block content %}
+<h2>Consulta: Usuarios más activos (por participación en eventos)</h2>
+
+<p>Este reporte utiliza <code>annotate()</code> para contar las participaciones de cada usuario.</p>
+
+{% if usuarios_activos %}
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr><th>Usuario</th><th>Email</th><th>Participaciones</th></tr>
+        </thead>
+        <tbody>
+            {% for usuario in usuarios_activos %}
+                <tr>
+                    <td>{{ usuario.nombre }}</td>
+                    <td>{{ usuario.email }}</td>
+                    <td>{{ usuario.total_participaciones }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="alert alert-info">No hay usuarios con participaciones registradas.</div>
+{% endif %}
+
+<a href="{% url 'eventos:lista_eventos' %}" class="btn btn-secondary">Volver</a>
+{% endblock %}
