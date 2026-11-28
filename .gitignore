@@ -1,0 +1,116 @@
+# =============================================================================
+# GITIGNORE - Sistema de Gestión de Eventos (Django)
+# Protege tokens, cuentas, secretos y archivos generados localmente
+# =============================================================================
+
+# --- Entornos virtuales de Python ---
+venv/
+.env/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# --- Archivos generados por Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+lib/
+lib64/
+sdist/
+var/
+wheels/
+share/
+python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# --- Base de datos SQLite ---
+*.sqlite3
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# --- Archivos de entorno y secretos (CRÍTICO - no subir tokens/cuentas) ---
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+.env.development
+.env.testing
+*.env
+.secrets
+secrets.json
+secret_key.txt
+credentials.json
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.key
+
+# --- Configuración Django sensible ---
+settings_local.py
+local_settings.py
+*.sensitive
+
+# --- IDEs y editores ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Thumbs
+Thumbs.db
+
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Logs ---
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pip-log.txt
+pip-delete-this-directory.txt
+
+# --- Pruebas y cobertura ---
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# --- Archivos temporales ---
+*.tmp
+*.temp
+*.bak
+*.backup
+*~
+
+# --- Archivos de scripts temporales del laboratorio ---
+script_*.py
+test_*.py
+verificar_*.py
+reset_*.py
+
+# =============================================================================
+# FIN DE GITIGNORE
+# =============================================================================
